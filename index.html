@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="description" content="İhracat ve ithalat belgelerindeki çelişkileri banka ya da gümrükten önce gösteren ücretsiz araç. Belgeler tarayıcında okunur, hiçbir yere gönderilmez.">
 <meta property="og:title" content="Dış ticaret evrak kontrolü"><meta property="og:description" content="Akreditif, fatura, çeki listesi ve konşimento arasındaki çelişkileri gösteren araç. Türkçe ve İngilizce."><meta property="og:type" content="website"><meta property="og:image" content="https://omerugurlu-trade.github.io/evrak-kontrol/simge/onizleme.png"><meta property="og:url" content="https://omerugurlu-trade.github.io/evrak-kontrol/"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b5268"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="simge/simge-192.png"><link rel="apple-touch-icon" href="simge/simge-180.png">
+<meta name="theme-color" content="#0f3544"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="simge/simge-192.png"><link rel="apple-touch-icon" href="simge/simge-180.png">
 <style>
 @font-face {
   font-family: Manrope;
@@ -212,22 +212,76 @@ body.aciklama main{padding-bottom:120px}
 nav.sekmeler .sekme{mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 #neden{left:8px;right:8px;width:auto;transform:none;bottom:auto;top:56px;padding:10px 12px;grid-template-columns:minmax(0,1fr)}.neden-d{display:flex;justify-content:space-between}}
 @media print{#neden,nav{display:none}}
+
+#yan .marka a{white-space:nowrap}#bedelGir{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}main .bos #ilerle{background:none;color:var(--ana)}main .bos #ilerle:hover{background:var(--anaz)}
+/* ---- 3. tur: solda menü, özet ekranı, beyaz paneller */
+:root{--zemin:light-dark(#eef3f5,#0c1215);--bg:light-dark(#fff,#151e23);--line:light-dark(#d8e1e5,#2b3940);--alan:light-dark(#f2f6f8,#1c272d);--ana:light-dark(#0e6480,#7fcbe4);--anaz:light-dark(#e0f0f5,#17394a);--yan:light-dark(#0f3544,#0a1a21);--yanyazi:#dbe9ee}
+body{background:var(--zemin)}
+#yan{background:var(--yan);color:var(--yanyazi)}
+.marka{display:flex;gap:12px;align-items:center}.logo{width:38px;height:38px;flex:none}.marka h1{font-size:17px;line-height:1.25;color:#fff}.marka p{margin:2px 0 0;font-size:13px}
+#yan button{border-color:transparent;color:var(--yanyazi);font-size:15px;font-weight:600;padding-inline:12px}#yan button:hover{background:#ffffff14}#yan :focus-visible{outline-color:#8fd4ea}
+.sekme button{display:flex;gap:12px;align-items:center;text-align:start}.sekme .iko{width:20px;height:20px;stroke-width:1.8}.sekme b{margin-inline-start:auto;background:#c4424d;color:#fff}
+#yan .sekme button[aria-selected=true]{background:#2c7d97;color:#fff;border-color:transparent}
+.dilsec{display:inline-flex;gap:2px}#yan .dilsec button{min-width:44px;padding:6px}#yan .dilsec button[aria-pressed=true]{background:#ffffff26;color:#fff}
+#ustb{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}.dosyab{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}#dosyaAd{font-size:19px;font-weight:800;overflow-wrap:anywhere}
+.durum{padding:3px 12px;border-radius:20px;font-size:14px;font-weight:700;background:var(--alan);color:var(--mut)}.durum.kotu{background:var(--kirz);color:var(--kir)}.durum.orta{background:var(--uyz);color:var(--uy)}.durum.iyi{background:var(--okz);color:var(--ok)}
+#ustb button,.menu summary{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;min-height:42px;padding:7px 14px;border-radius:8px}#ustb button:hover,.menu summary:hover{border-color:var(--ana);background:var(--bg)}
+#ustb .yon{background:var(--line);padding:3px;border-radius:10px}#ustb .yon button{border:0;background:none;min-height:36px;border-radius:7px;color:var(--mut)}#ustb .yon button[aria-pressed=true]{background:var(--bg);color:var(--ana)}
+#ustb #yeni button{background:var(--ana);color:var(--bg);border-color:var(--ana)}#ustb #yeni button:hover{opacity:.9}
+.menu>span,#ornekler,#menu .dar{gap:4px}.menu>span{background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 24px #0003}#ornekler{display:grid}#ustb .menu>span button{border-color:transparent;text-align:start}#ustb .menu>span button:hover,#ustb .menu>span button[aria-pressed=true]{background:var(--anaz)}
+#ana main{min-width:0}#ana footer{padding-block:20px 28px}
+main>section{padding-block:0}main>section:not(#p-ozet){background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 24px 26px}main h2{font-size:24px}
+.pan{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.pan h2{font-size:18px;margin:0 0 10px}
+.sonuc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 20px;align-items:center;border-radius:14px;padding:24px;margin-bottom:16px;background:var(--bg);border:1px solid var(--line)}
+.sim{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--anaz);color:var(--ana)}.sim .iko{width:30px;height:30px}.kotu .sim{background:var(--kirz);color:var(--kir)}.orta .sim{background:var(--uyz);color:var(--uy)}.iyi .sim{background:var(--okz);color:var(--ok)}
+#baslik{font-size:clamp(24px,2.4vw,34px);max-width:none;line-height:1.15}#sonucAlt{margin:4px 0 0;color:var(--mut);font-size:16px}
+main .sonuc:not(.bos) #ilerle{background:var(--ana);color:var(--bg)}main .sonuc #ilerle{border-color:var(--ana)!important;min-height:50px;padding-inline:22px!important;font-size:16px;border-radius:8px}main .sonuc:not(.bos) #ilerle:hover{background:var(--ana);opacity:.9}
+.sonuc dl{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin-top:16px;padding:16px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px}.sonuc dt{color:var(--mut);font-size:14px}.sonuc dd{font-size:21px}
+.birak{background:var(--bg);border-radius:14px;padding:12px 16px}.birak.bosken{padding:56px 24px;flex-direction:column;text-align:center;gap:16px}.birak.bosken p{flex:none;max-width:56ch}
+.onay{background:var(--bg);border-radius:14px}
+.ozk{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}.ozk>div:last-child:not(.pan){display:grid;gap:16px}
+main #once button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;text-align:start;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 4px;color:var(--ink);font-weight:400}#once li:first-child button{border-top:0}
+#once b{display:block;font-size:16px}.nk{width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--kir)!important}.nk.uyari{background:#d2932a!important}.ok2{color:var(--mut);align-self:center}main #once .hepsi button{display:block;color:var(--ana);font-weight:700;text-align:center}.bosluk{color:var(--mut)}
+main .pan .kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0;padding:0;overflow:visible}main .kartlar button,main .kartlar .k-ok{border:1px solid var(--line);background:none;border-radius:10px;padding:10px 12px}main .kartlar button:hover{background:var(--alan);border-color:var(--ana)}.k-var small{color:var(--kir);font-weight:700}.k-ok small{color:var(--ok)}
+#yakL li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-top:1px solid var(--line)}#yakL li:first-child{border:0}#yakL small{color:var(--mut);font-size:14px}
+.sartk{margin-top:0!important}.scroll{border:1px solid var(--line);border-radius:10px}th.name,.gb th{padding-inline-start:12px}.gb span{inset-inline-start:12px}
+#ana #ilerle,#ana #ozet{order:0}#ana #ozet{margin-inline-start:0}#ana .ozet{display:grid}
+.menu>span{z-index:9}
+@media(min-width:1000px){#uyg{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
+#yan{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;padding:20px 14px;overflow:auto}.marka{padding-inline:6px}
+#yan nav.sekmeler{position:static;background:none;border:0}#yan .sekme{display:grid;gap:4px;overflow:visible}#yan .sekme button{min-height:46px;border-radius:9px;margin:0}
+.yanalt{margin-top:auto;display:grid;gap:2px;justify-items:start}#yan .yanalt>button{width:100%;text-align:start}
+#ana{padding:16px clamp(20px,2.4vw,44px) 0;max-width:1800px;width:100%}#ustb{margin-bottom:16px}html{scroll-padding-top:16px}td input,td select,.dlist button{font-size:15px}table{min-width:900px}
+@media(max-width:1500px){td input,td select{font-size:14px;padding-inline:8px}}#neden{left:calc(50% + 114px)}}
+@media(max-width:999px){#yan{display:contents}.marka{background:var(--yan);color:var(--yanyazi);padding:12px 16px}#yan nav.sekmeler{background:var(--yan);border:0;padding-inline:10px;top:0}#yan .sekme button{padding:9px 12px;border-radius:9px;min-height:42px;gap:8px}#yan .sekme{padding-bottom:8px}.sekme .iko{width:17px;height:17px}
+.yanalt{position:absolute;top:12px;right:10px;color:var(--yanyazi)}.yanalt>#tur-b,.yanalt>#tema,.yanalt>#kur{display:none}#menu .dar{display:grid}#menuAd .genis{display:none}#yan #dilb{display:inline-flex}#ana{padding:12px 14px 0}#ustb{margin-bottom:12px}.marka{padding-inline-end:120px}
+.ozk{grid-template-columns:minmax(0,1fr)}.sonuc dl{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#ustb .grup{width:100%;flex-wrap:nowrap;justify-content:space-between}#ustb button,.menu summary{font-size:14px;padding-inline:10px}.sonuc{grid-template-columns:auto minmax(0,1fr);padding:18px 16px;gap:12px 14px}.sim{width:44px;height:44px;align-self:start}.sim .iko{width:22px;height:22px}main #ilerle{grid-column:1/-1}.sonuc dl{margin-top:4px;padding-top:12px}.sonuc dd{font-size:17px}#sonuc dl>div.ikinci{display:block}main>section:not(#p-ozet){padding:16px 14px 20px;margin-inline:-6px}.menu>span{inset-inline:0 auto}.birak.bosken{padding:32px 18px}main .pan .kartlar{grid-template-columns:1fr 1fr}#neden{top:60px}.pan{padding:16px 14px}}
 </style>
 </head>
 <body>
-<div id="karar">
-  <header class="ic">
-    <div><h1 data-t="ad"></h1><p><span data-t="yapan"></span> <a href="https://www.linkedin.com/in/omerugurlu-a06a65269" target="_blank" rel="noopener">Ömer Uğurlu</a></p></div>
-    <div class="grup"><span class="yon" id="yon" role="group"></span><span id="yeni"></span><details class="menu" id="menu"><summary id="menuAd"></summary><span><span id="ornekler" style="display:grid;gap:4px"></span><span class="dar"><button id="tur-b2"></button><button id="dil2"></button></span></span></details><button id="kur" hidden></button><button id="tur-b"></button><span class="grup" id="dilb" role="group" aria-label="Dil / Language"><button id="b-tr" lang="tr" aria-label="Türkçe">TR</button><button id="b-en" lang="en" aria-label="English">EN</button></span></div>
-  </header>
-  <div class="ic ozet"><p id="baslik" role="status"></p><dl id="ozet"></dl><button id="ilerle"></button></div>
-</div>
-<nav class="sekmeler"><div class="ic"><div class="sekme" id="sekme" role="tablist"></div></div></nav>
-<main class="ic">
-<section id="p-belgeler" role="tabpanel" aria-labelledby="s-belgeler">
+<div id="uyg">
+<aside id="yan">
+  <div class="marka"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h15l6 6v19H7z" fill="#5fb6cf"/><path d="M13 10h15l6 6v19H13z" fill="#eaf4f7"/><path d="m18 24 4.2 4.2L30 20" fill="none" stroke="#0e5a70" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1 data-t="ad"></h1><p><span data-t="yapan"></span> <a href="https://www.linkedin.com/in/omerugurlu-a06a65269" target="_blank" rel="noopener">Ömer Uğurlu</a></p></div></div>
+  <nav class="sekmeler"><div class="sekme" id="sekme" role="tablist"></div></nav>
+  <div class="yanalt"><button id="kur" hidden></button><button id="tur-b"></button><button id="tema"></button><span class="dilsec" id="dilb" role="group" aria-label="Dil / Language"><button id="b-tr" lang="tr" aria-label="Türkçe">TR</button><button id="b-en" lang="en" aria-label="English">EN</button></span></div>
+</aside>
+<div id="ana">
+<header id="ustb"><div class="dosyab"><strong id="dosyaAd"></strong><span id="dosyaDur"></span></div>
+  <div class="grup"><span class="yon" id="yon" role="group"></span><details class="menu" id="menu"><summary id="menuAd"></summary><span><span id="ornekler"></span><span class="dar"><button id="tur-b2"></button><button id="tema2"></button></span></span></details><span id="yeni"></span></div>
+</header>
+<main>
+<section id="p-ozet" role="tabpanel" aria-labelledby="s-ozet">
+  <div class="sonuc" id="sonuc"><span class="sim" id="sonucSim"></span><div><p id="baslik" role="status"></p><p id="sonucAlt"></p></div><button id="ilerle"></button><dl id="ozet"></dl></div>
   <div class="birak" id="birak"><button id="sec"></button><p id="birakNot" role="status"></p><input type="file" id="pdf-file" accept=".pdf,.xml,.xlsx,.csv,.json,application/pdf" multiple hidden></div>
   <div id="onay" class="onay" hidden></div>
-  <div class="kartlar" id="kartlar" role="group"></div>
+  <div class="ozk" id="ozk">
+    <div class="pan"><h2 id="oncBas"></h2><ol id="once"></ol></div>
+    <div><div class="pan"><h2 id="kartBas"></h2><div class="kartlar" id="kartlar" role="group"></div></div>
+    <div class="pan" id="yakin"><h2 id="yakBas"></h2><ul id="yakL"></ul></div></div>
+  </div>
+</section>
+<section id="p-belgeler" role="tabpanel" aria-labelledby="s-belgeler">
   <details class="sartk" id="sartk"><summary><span id="sartBas"></span><small id="sartOz"></small></summary><div class="sart" id="sart"></div></details>
   <div><div class="ekle"><button id="sade"></button><label for="ek-sec" id="ek-ad"></label><select id="ek-sec"></select><p id="ek-not"></p></div><div class="scroll" tabindex="0" role="region" id="tabloKap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
   <div class="arac"><button id="tablo"></button><p data-t="excel"></p></div></div>
@@ -251,9 +305,11 @@ nav.sekmeler .sekme{mask-image:linear-gradient(90deg,#000 calc(100% - 28px),tran
   <details><summary data-t="sinirBas"></summary><div class="kay" id="sinir"></div></details>
 </section>
 </main>
+<footer><p data-t="alt"></p></footer>
+</div>
+</div>
 <div id="neden" role="status" hidden></div>
 <div id="tur" role="dialog" aria-labelledby="tur-h" hidden></div>
-<footer class="ic"><p data-t="alt"></p></footer>
 
 <script src="kurallar.js"></script>
 <script src="ithalat.js"></script>
@@ -271,13 +327,13 @@ const M = {
     alt: "Girdiğin bilgiler yalnızca bu tarayıcıda kalır. Araç ön kontrol içindir; bankanın, gümrük müşavirinin ya da hukukçunun incelemesinin yerini tutmaz.",
     rezerv: "Rezerv riski", uyari: "Teyit et", bilgi: "Bilgi", ok: "Uygun", yok: "Veri yok", goster: "Hücreyi göster", kopya: "Raporu kopyala", kopyaOk: "Kopyalandı", kopyaYok: "Kopyalanamadı", konKopya: "Numarayı kopyala", tablo: "Tabloyu Excel için kopyala", excel: "Excel’den de doldurabilirsin: tabloyu kopyala, Excel’de doldur, sonra hücreleri seçip buradaki ilgili ilk hücreye yapıştır.",
     bedelBas: "Hata bankada fark edilirse tahmini bedeli", bedelNot: "Hesap: fatura tutarı × yıllık finansman × gün / 365 + masraflar. Kutular varsayımdır, kendi rakamlarını yaz. 4 gün, altı Türk ihracat vakasının ortalamasıdır; %45, TİM’in Ağustos 2026’da aktardığı kredi maliyetinin alt sınırıdır.",
-    msjBas: "Düzeltme mesajları hazır", msjNot: "Çelişkiler, düzeltecek kişiye göre ayrıldı. Kopyala, gönderilecek adresi sen seç.", msj: "Mesajı kopyala", dertBas: "Hangi derde çözüm?", s_belgeler: "Belgeler", s_duzeltme: "Düzeltilecekler", s_departman: "Departmanlar", s_takvim: "Takvim ve bedel", s_dosyalar: "Dosyalarım", s_programlar: "Programlar", s_hakkinda: "Hakkında" },
+    msjBas: "Düzeltme mesajları hazır", msjNot: "Çelişkiler, düzeltecek kişiye göre ayrıldı. Kopyala, gönderilecek adresi sen seç.", msj: "Mesajı kopyala", dertBas: "Hangi derde çözüm?", s_ozet: "Özet", s_belgeler: "Belgeler", s_duzeltme: "Düzeltilecekler", s_departman: "Departmanlar", s_takvim: "Takvim ve bedel", s_dosyalar: "Dosyalarım", s_programlar: "Programlar", s_hakkinda: "Hakkında" },
   en: { ad: "Trade document check", ihr: "Export", ith: "Import", yapan: "Built by", ornekNot: "Samples are made up; no real companies.", hatali: "Faulty sample", temiz: "Clean sample", bos: "New file",
     tabloBas: "Put the documents side by side", tabloNot: "Change any cell and the result updates at once. Red cells contradict each other.", takvimBas: "Timeline of the file", sinirBas: "Limits and sources of this tool",
     alt: "What you enter stays in this browser. This is a pre-check; it does not replace review by the bank, the customs broker or a lawyer.",
     rezerv: "Discrepancy risk", uyari: "Confirm", bilgi: "Note", ok: "OK", yok: "No data", goster: "Show the cell", kopya: "Copy the report", kopyaOk: "Copied", kopyaYok: "Could not copy", konKopya: "Copy the number", tablo: "Copy the table for Excel", excel: "You can fill it from Excel too: copy the table, complete it in Excel, then select the cells and paste into the matching first cell here.",
     bedelBas: "Estimated cost if the bank finds the error", bedelNot: "Formula: invoice amount × yearly finance cost × days / 365 + charges. The boxes are assumptions; enter your own figures. 4 days is the average of six Turkish export cases; 45% is the lower end of the borrowing cost quoted by the Turkish Exporters Assembly in August 2026.",
-    msjBas: "Correction messages, ready to send", msjNot: "Conflicts are grouped by who can fix them. Copy the text; you choose the address.", msj: "Copy the message", dertBas: "Which problem does this solve?", s_belgeler: "Documents", s_duzeltme: "To fix", s_departman: "Departments", s_takvim: "Timeline and cost", s_dosyalar: "My files", s_programlar: "Programs", s_hakkinda: "About" }
+    msjBas: "Correction messages, ready to send", msjNot: "Conflicts are grouped by who can fix them. Copy the text; you choose the address.", msj: "Copy the message", dertBas: "Which problem does this solve?", s_ozet: "Overview", s_belgeler: "Documents", s_duzeltme: "To fix", s_departman: "Departments", s_takvim: "Timeline and cost", s_dosyalar: "My files", s_programlar: "Programs", s_hakkinda: "About" }
 };
 const KUR = ["", "EUR", "USD", "GBP", "TRY", "CHF"].map(x => [x, x]), INCO = ["", "EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"].map(x => [x, x]);
 const SEC = (...a) => a.map(([v, tr, en]) => [v, tr, en ?? tr]);
@@ -326,19 +382,19 @@ const DEP_IHR = [
 ];
 const DUR = [["yeni", "Sorulmadı", "Not asked"], ["hazir", "Mesaj hazırlandı", "Message prepared"], ["soruldu", "Yanıt bekleniyor", "Waiting for reply"], ["yanit", "Yanıt geldi", "Reply received"]];
 const ORNEK_IS_IHR = () => ({ miktar: { s: "yanit", n: [["op", "Faturada 12.000, çeki listesinde 11.800 adet var. Hangisi yüklendi?", "Invoice says 12,000, packing list says 11,800. Which was loaded?"], ["depo", "Tutanakta 12.000 yazıyor. Çeki listesini yeniliyoruz.", "The loading record says 12,000. We are reissuing the packing list."]] }, brut: { s: "soruldu", n: [["op", "Tartı fişi 5.280 kg. Taslakta 5.820 görünüyor, düzeltir misiniz?", "The weighing slip says 5,280 kg. The draft shows 5,820; could you correct it?"]] } });
-const SEKME = ["belgeler", "duzeltme", "departman", "takvim", "dosyalar", "programlar", "hakkinda"];
+const SEKME = ["ozet", "belgeler", "duzeltme", "departman", "takvim", "dosyalar", "programlar", "hakkinda"];
 let acikNot = null, I = {}, dep = "depo", taslak = {}, kisi = {};
 const kod = id => I[id]?.d ?? R.find(r => r.id === id)?.dep ?? DEP.find(q => q[1].includes(id))?.[0];
 const depAd = k => k === "op" ? (dil === "tr" ? (yon === "ith" ? "İthalat operasyon" : "İhracat operasyon") : yon === "ith" ? "Import operations" : "Export operations") : (q => q ? q[dil === "tr" ? 2 : 3] : "")(DEP.find(q => q[0] === k));
 const is = id => I[id] ??= { s: "yeni", n: [] };
 const acik = r => ["rezerv", "uyari"].includes(r.durum) && !r.bekle;
 function sekmeAc(k, yaz) {
-  if (!SEKME.includes(k)) k = "belgeler"; if (k !== "belgeler") nedenKapat();
+  if (!SEKME.includes(k)) k = "ozet"; if (k !== "belgeler") nedenKapat();
   for (const x of SEKME) { $("p-" + x).hidden = x !== k; const b = $("s-" + x); b.setAttribute("aria-selected", x === k); b.tabIndex = x === k ? 0 : -1; }
   if (yaz && location.hash !== "#" + k) location.hash = k;
-  const st = $("sekme"), sb = $("s-" + k); st.scrollLeft = k === "belgeler" ? 0 : sb.offsetLeft - st.offsetLeft - 40;
+  const st = $("sekme"), sb = $("s-" + k); st.scrollLeft = k === "ozet" ? 0 : sb.offsetLeft - st.offsetLeft - 40;
 }
-const simdi = () => (SEKME.includes(location.hash.slice(1)) ? location.hash.slice(1) : "belgeler");
+const simdi = () => (SEKME.includes(location.hash.slice(1)) ? location.hash.slice(1) : "ozet");
 const yurtDisi = k => k === "tedarikci" || k === "alici", mDil = k => yurtDisi(k) ? "en" : dil;
 function mesaj(k) {
   const TR = mDil(k) === "tr", l = R.filter(r => acik(r) && kod(r.id) === k), q = DEP.find(x => x[0] === k);
@@ -384,18 +440,18 @@ function kur() {
   $("ek-not").textContent = dil === "tr" ? "Hava, kara ve demiryolu belgesi için taşıma sütunundaki “Belge türü”nü değiştir." : "For air, road or rail documents, change “Document type” in the transport column.";
   $("tabloKap").firstElementChild.style.minWidth = Math.max(900, 128 + bel.length * (bel.length > 6 ? 140 : 128)) + "px";
   document.documentElement.lang = dil;
-  $("sekme").innerHTML = SEKME.map(k => `<button role="tab" id="s-${k}" data-s="${k}" aria-controls="p-${k}">${t["s_" + k]}<b hidden></b></button>`).join(""); sekmeAc(simdi());
+  $("sekme").innerHTML = SEKME.map(k => `<button role="tab" id="s-${k}" data-s="${k}" aria-controls="p-${k}">${SIM[k]}<span>${t["s_" + k]}</span><b hidden></b></button>`).join(""); sekmeAc(simdi());
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t[e.dataset.t]);
   $("b-tr").setAttribute("aria-pressed", dil === "tr"); $("b-en").setAttribute("aria-pressed", dil === "en");
   $("yon").setAttribute("aria-label", dil === "tr" ? "Dosya yönü" : "Direction"); $("yon").innerHTML = ["ihr", "ith"].map(y => `<button id="y-${y}" data-yon="${y}" aria-pressed="${yon === y}">${t[y]}</button>`).join("");
   $("ornekler").innerHTML = ["hatali", "temiz"].map(o => `<button id="o-${o}" data-o="${o}" aria-pressed="${ornek === o}">${t[o]}</button>`).join("");
-  $("yeni").innerHTML = `<button id="o-bos" data-o="bos">${t.bos}</button>`; $("menuAd").innerHTML = dil === "tr" ? '<span class="genis">Örnekler</span><span class="dar">Menü</span>' : '<span class="genis">Samples</span><span class="dar">Menu</span>'; $("sartBas").textContent = dil === "tr" ? "Dosya şartları" : "Terms of the file";
+  $("yeni").innerHTML = `<button id="o-bos" data-o="bos">${t.bos}</button>`; $("menuAd").innerHTML = dil === "tr" ? '<span class="genis">Örnekler</span><span class="dar">Menü</span>' : '<span class="genis">Samples</span><span class="dar">Menu</span>'; temaYaz(); $("sartBas").textContent = dil === "tr" ? "Dosya şartları" : "Terms of the file";
   
   $("sart").innerHTML = SART.filter(s => lc || !s[4]).map(s => `<label>${s[i]}${girdi("sart", s[0], s[i], s[3])}</label>`).join("");
   $("thead").innerHTML = `<tr><th class="name"></th>${bel.map(b => `<th scope="col" id="h-${b}">${belAd(b)[dil]}${b in V.BELGE ? "" : `<button data-cik="${b}" aria-label="${esc(belAd(b)[dil])}: ${dil === "tr" ? "sütunu kaldır" : "remove column"}">×</button>`}</th>`).join("")}</tr>`;
   $("tbody").innerHTML = ALAN.map((s, j) => `${grupla(s[0]) !== grupla(ALAN[j - 1]?.[0]) ? `<tr class="gb"><th colspan="${bel.length + 1}" scope="rowgroup"><span>${GRUP[grupla(s[0])][i - 1]}</span></th></tr>` : ""}<tr><th class="name" scope="row">${s[i]}</th>${bel.map(b => s[0] in D[b] ? `<td>${girdi(b, s[0], `${belAd(b)[dil]}, ${s[i]}`, s[3])}</td>` : '<td class="bos"></td>').join("")}</tr>`).join("");
   $("tabloKap").setAttribute("aria-label", t.tabloBas);
-  $("kopya").textContent = t.kopya; $("tablo").textContent = t.tablo; $("tur-b").textContent = $("tur-b2").textContent = dil === "tr" ? "Nasıl çalışır?" : "How it works"; $("dil2").textContent = dil === "tr" ? "English" : "Türkçe"; $("dil2").lang = dil === "tr" ? "en" : "tr"; nedenKapat(); if (T) turCiz(); $("sec").textContent = dil === "tr" ? "Belge yükle" : "Upload documents"; birakYaz(); onayCiz();
+  $("kopya").textContent = t.kopya; $("tablo").textContent = t.tablo; $("tur-b").textContent = $("tur-b2").textContent = dil === "tr" ? "Nasıl çalışır?" : "How it works"; nedenKapat(); if (T) turCiz(); $("sec").textContent = dil === "tr" ? "Belge yükle" : "Upload documents"; birakYaz(); onayCiz();
   $("bedelGir").innerHTML = BEDEL.map(b => `<label>${b[i]}<input id="g-${b[0]}" data-g="${b[0]}" inputmode="decimal" autocomplete="off" value="${esc(G[b[0]])}"></label>`).join("");
   $("dert").innerHTML = DERT.map(d => `<li><div><h3>${d[i - 1]}</h3><p>${d[i + 1]}</p><p class="dy"><a href="${d[5]}" target="_blank" rel="noopener">${d[4]}</a></p></div><p>${d[i + 5]}</p></li>`).join("");
   $("sinir").innerHTML = `<p>${dil === "tr" ? "Menşe şahadetnamesi, EUR.1, beyanname gibi sonradan eklenen belgelerde yalnız ortak bilgiler (ağırlık, koli, fatura no, menşe, tutar) ana belgelerle karşılaştırılır. O belgeye özgü şartlar denetlenmez." : "For added documents such as a certificate of origin, EUR.1 or customs declaration, only shared details (weight, packages, invoice no, origin, amount) are compared with the main documents. Requirements specific to that document are not checked."}</p>` + (V.SINIR ? V.SINIR[dil] : dil === "tr" ? [
@@ -410,8 +466,12 @@ function kur() {
   yenile();
 }
 let R = [], T = null;
+const koyuMu = () => { const k = document.documentElement.dataset.theme; return k ? k === "dark" : matchMedia("(prefers-color-scheme:dark)").matches; };
+const temaYaz = () => { $("tema").textContent = $("tema2").textContent = koyuMu() ? (dil === "tr" ? "Açık renk" : "Light mode") : (dil === "tr" ? "Koyu renk" : "Dark mode"); };
+try { const k = localStorage.getItem("evrak-kontrol-tema"); if (k === "light" || k === "dark") document.documentElement.dataset.theme = k; } catch {}
 const svg = p => `<svg class="iko" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`, IKO = { uyar: svg('<path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.4v.1"/>'), ok: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'), bilgi: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.9V8"/>') };
-const basaDon = () => { const y = document.querySelector(".sekmeler").previousElementSibling.offsetHeight; if (scrollY > y) scrollTo(0, y); };
+const SIM = { ozet: svg('<path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/>'), belgeler: svg('<path d="M3 5h18v14H3zM3 10h18M9 5v14M15 5v14"/>'), duzeltme: svg('<path d="M14 5l5 5L9 20H4v-5zM12 7l5 5"/>'), departman: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 0 1 0 6.400M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/>'), takvim: svg('<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/>'), dosyalar: svg('<path d="M3 6h6l2 3h10v10H3z"/>'), programlar: svg('<path d="M7 4v12M3.500 12.500 7 16l3.500-3.500M17 20V8M13.500 11.500 17 8l3.500 3.500"/>'), hakkinda: IKO.bilgi };
+const basaDon = () => { const y = innerWidth >= 1000 ? 0 : document.querySelector(".marka").offsetHeight; if (scrollY > y) scrollTo(0, y); };
 // ---- Kırmızı ya da sarı hücreye gelince nedenini ve çözümünü göster
 function nedenKapat() { $("neden").hidden = true; document.body.classList.remove("aciklama"); }
 function nedenAc(e) {
@@ -455,6 +515,7 @@ function yenile() {
   const olay = (ith ? [[E.gun(D.pi.date), "Sipariş", "Order"], [E.gun(D.ci.date), "Fatura", "Invoice"], [yuk, "Yükleme", "Shipped", sy != null && yuk > sy], [sy, "Son yükleme tarihi", "Latest shipment"], [P("arrive"), "Varış", "Arrival"], [P("decl"), "Beyanname", "Declaration", son != null && P("decl") > son], [P("paydate"), "Ödeme", "Payment"], [si, "Serbest süre sonu", "Free time ends"], [P("ret"), "Konteyner iadesi", "Container return", si != null && P("ret") > si], [E.gun(D.gr.date), "Depo sayımı", "Warehouse count"], [son, "Beyanname için son gün", "Last day to declare"]] : [[E.gun(D.pi.date), "Proforma", "Proforma"], lc && [E.gun(D.lc.date), "Akreditif açıldı", "Credit issued"], [E.gun(D.ci.date), "Fatura", "Invoice"], [E.gun(D.ins.date), "Sigorta", "Insurance"], [yuk, "Yükleme", "Shipped", lc && sy != null && yuk > sy], lc && [sy, "Son yükleme tarihi", "Latest shipment"], lc && [ib, "Planlanan ibraz", "Planned presentation", son != null && ib > son], lc && [son, "Son ibraz günü", "Last day to present"], lc && [E.gun(D.sart.expiry), "Akreditif vadesi", "Credit expiry"]]).filter(o => o && o[0] != null).sort((x, y) => x[0] - y[0]);
   OLAY = olay; $("takvim").hidden = !olay.length;
   $("akis").style.setProperty("--n", olay.length); $("akis").innerHTML = olay.map(o => `<li class="${o[3] ? "gec" : ""}"><b>${tr(o[0]).replace(/ \d{4}$/, "")}</b><span>${TR ? o[1] : o[2]}${o[3] ? (TR ? " (geç)" : " (late)") : ""}</span></li>`).join("");
+  { const l = ileri().slice(0, 3), b = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); $("yakin").hidden = !l.length; $("yakL").innerHTML = l.map(o => `<li><b>${tr(o[0]).replace(/ \d{4}$/, "")}</b><span>${TR ? o[1] : o[2]}</span><small>${o[0] === b ? (TR ? "bugün" : "today") : TR ? `${o[0] - b} gün kaldı` : `in ${o[0] - b} day${o[0] - b > 1 ? "s" : ""}`}</small></li>`).join(""); }
   sakla(); programCiz(); dosyaCiz();
 }
 function rapor() {
@@ -508,7 +569,7 @@ addEventListener("change", e => { if (e.target.id !== "ek-sec" || !e.target.valu
 addEventListener("change", e => { const { dur, ata } = e.target.dataset; if (dur) { is(dur).s = e.target.value; yenile(); $("dur-" + dur)?.focus(); } if (ata) { is(ata).d = e.target.value; dep = e.target.value; yenile(); $("ata-" + ata)?.focus(); } });
 document.addEventListener("toggle", e => { const k = e.target.dataset?.notk; if (k) acikNot = e.target.open ? k : acikNot === k ? null : acikNot; }, true);
 addEventListener("hashchange", () => sekmeAc(simdi()));
-addEventListener("keydown", e => { const k = e.target.dataset?.s; if (!k || !/^Arrow(Left|Right)$/.test(e.key)) return; const y = SEKME[(SEKME.indexOf(k) + (e.key === "ArrowRight" ? 1 : SEKME.length - 1)) % SEKME.length]; sekmeAc(y, true); $("s-" + y).focus(); });
+addEventListener("keydown", e => { const k = e.target.dataset?.s; if (!k || !/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return; const y = SEKME[(SEKME.indexOf(k) + (/Right|Down/.test(e.key) ? 1 : SEKME.length - 1)) % SEKME.length]; sekmeAc(y, true); $("s-" + y).focus(); e.preventDefault(); });
 addEventListener("change", e => { const { b, a, n: s } = e.target.dataset; if (s) e.target.value = n(D[b][a], a === "price"); });
 addEventListener("click", e => {
   const tb = e.target.closest("#tur-b,#tur-b2,#tur-i,#tur-g,#tur-c"); if (tb) { $("menu").open = false; tb.id.startsWith("tur-b") ? turBasla() : tb.id === "tur-i" ? (T.n === TUR.length - 1 ? turBitir(true) : turGit(T.n + 1)) : tb.id === "tur-g" ? turGit(T.n - 1) : turBitir(); return; }
@@ -516,10 +577,10 @@ addEventListener("click", e => {
   const x = e.target.closest("button"); if (!x) return;
   if (x.dataset.cik) { D.sart.ek = E.EK.secili(D).filter(k => k !== x.dataset.cik).join(); ornek = null; kur(); $("ek-sec").focus(); return; }
   if (x.dataset.yon) { if (x.dataset.yon !== yon) { if (T) turBitir(); oteki[yon] = parca(); okunan = null; const y = x.dataset.yon, o = oteki[y]; delete oteki[y]; yonAc(y); yukle(o); kur(); $("y-" + y).focus(); } return; }
-  if (x.id === "dil2") { dil = dil === "tr" ? "en" : "tr"; $("menu").open = false; kur(); $("menuAd").focus(); }
+  if (x.id === "tema" || x.id === "tema2") { const k = koyuMu() ? "light" : "dark"; document.documentElement.dataset.theme = k; try { localStorage.setItem("evrak-kontrol-tema", k); } catch {} $("menu").open = false; temaYaz(); }
   else if (x.id === "neden-k") { nedenKapat(); }
   else if (x.id === "b-tr" || x.id === "b-en") { dil = x.id.slice(2); kur(); $(x.id).focus(); }
-  else if (x.dataset.o) { if (T) turBitir(); koru(); sade = false; dosya = null; okunan = null; $("menu").open = false; $("tabloKap").scrollLeft = 0; ornek = x.dataset.o; kok = ornek === "bos" ? null : ornek; D = V.ORNEK[ornek](); taslak = {}; I = ornek === "hatali" ? ORNEK_IS() : {}; kur(); (ornek === "bos" ? $("sec") : $("menuAd")).focus(); if (ornek === "bos") sekmeAc("belgeler", true); }
+  else if (x.dataset.o) { if (T) turBitir(); koru(); sade = false; dosya = null; okunan = null; $("menu").open = false; $("tabloKap").scrollLeft = 0; ornek = x.dataset.o; kok = ornek === "bos" ? null : ornek; D = V.ORNEK[ornek](); taslak = {}; I = ornek === "hatali" ? ORNEK_IS() : {}; kur(); (ornek === "bos" ? $("sec") : $("menuAd")).focus(); sekmeAc("ozet", true); basaDon(); }
   else if (x.id === "sec") $("pdf-file").click();
   else if (x.id === "aktar") aktar();
   else if (x.id === "yeniAktar") { koru(); dosya = null; D = V.ORNEK.bos(); I = {}; taslak = {}; aktar(); scrollTo(0, 0); }
@@ -532,12 +593,12 @@ addEventListener("click", e => {
   else if (x.id === "kopya") kopyala(x, rapor(), "kopya");
   else if (x.id === "tablo") kopyala(x, tsv(), "tablo");
   else if (x.id === "sade") { sade = !sade; sadeCiz(); }
-  else if (x.id === "ilerle") { if (x.dataset.i === "sec") { sekmeAc("belgeler", true); $("pdf-file").click(); } else { sekmeAc(x.dataset.i, true); basaDon(); } }
+  else if (x.id === "ilerle") { if (x.dataset.i === "ornek") $("o-hatali").click(); else { sekmeAc(x.dataset.i, true); basaDon(); } }
   else if (x.dataset.yukle) $("pdf-file").click();
   else if (x.dataset.sek) sekmeAc(x.dataset.sek, true);
   else if (x.dataset.al) cikti(x.dataset.al, x);
   else if (x.dataset.kop) kopyala(x, x.dataset.kop, "konKopya");
-  else if (x.dataset.ac) { koru(); const k = listeOku().find(q => q.id === x.dataset.ac); if (k) { dosyaAc(k); sekmeAc("belgeler", true); scrollTo(0, 0); } }
+  else if (x.dataset.ac) { koru(); const k = listeOku().find(q => q.id === x.dataset.ac); if (k) { dosyaAc(k); sekmeAc("ozet", true); scrollTo(0, 0); } }
   else if (x.dataset.sil) { if (silinecek !== x.dataset.sil) { silinecek = x.dataset.sil; dosyaCiz(); $("sil-" + silinecek)?.focus(); } else { if (dosya === silinecek) dosya = null; const l = listeOku().filter(q => q.id !== silinecek); silinecek = null; listeKoy(l); sakla(); dosyaCiz(); } }
   else if (x.id === "listeEkle") { kok = null; ornek = null; dosya = yeniId(); kur(); $("s-dosyalar").focus(); }
 });
@@ -549,13 +610,13 @@ const TUR_IHR = [
   { s: "belgeler", e: ["#pl-gross", "#bl-gross"], h: ["Aynı mal, iki farklı ağırlık", "Same goods, two weights"], m: ["<p>Turuncu çerçeveye bak. Çeki listesinde <b>5.280</b> kilo, konşimentoda <b>5.820</b> kilo yazıyor. Biri rakamların yerini karıştırmış.</p><p>Araç altı belgeyi karşılaştırıp çelişen hücreleri kendisi kırmızı yapıyor.</p>", "<p>Look at the orange frames. The packing list says <b>5,280</b> kg, the bill of lading says <b>5,820</b> kg. Someone swapped two digits.</p><p>The tool compares all six documents and turns conflicting cells red.</p>"] },
   { s: "belgeler", e: ["#lc-amount", "#ci-amount"], h: ["Fatura, bankanın sözünden yüksek", "The invoice exceeds the bank’s promise"], m: ["<p>Banka en fazla <b>54.000</b> euro ödeyeceğini söylemiş. Faturada ise <b>55.200</b> euro var, çünkü birim fiyat 4,50 yerine 4,60 yazılmış.</p>", "<p>The bank promised to pay up to <b>EUR 54,000</b>. The invoice says <b>EUR 55,200</b>, because the unit price was typed as 4.60 instead of 4.50.</p>"] },
   { s: "belgeler", e: ["#sart-latest", "#bl-date"], h: ["Mal iki gün geç yüklenmiş", "Shipped two days late"], m: ["<p>Akreditif “en geç <b>20 Aralık</b>’ta yükle” diyor. Konşimentoya göre mal <b>22 Aralık</b>’ta yüklenmiş.</p><p>Bu yazım hatası değil. Müşteriden akreditifi değiştirmesini istemek gerekiyor.</p>", "<p>The credit says “ship by <b>20 December</b>”. The bill of lading shows <b>22 December</b>.</p><p>This is not a typo. You have to ask the buyer to amend the credit.</p>"] },
-  { s: "belgeler", e: ["#baslik"], h: ["“Rezerv riski” ne demek?", "What is a “discrepancy risk”?"], m: ["<p><b>Rezerv</b>, bankanın “bu belgede sorun var” demesidir. Banka rezerv koyarsa ödeme bekler, hatta reddedilebilir.</p><p>Araç, bankadan önce 8 sorun buldu. İşi bu: hatayı <b>belgeler bankaya gitmeden</b> göstermek.</p>", "<p>A <b>discrepancy</b> is the bank saying “something is wrong with this document”. Payment then waits, or is refused.</p><p>The tool found 8 problems first. That is its job: to show errors <b>before the bank sees them</b>.</p>"] },
+  { s: "ozet", e: ["#baslik"], h: ["“Rezerv riski” ne demek?", "What is a “discrepancy risk”?"], m: ["<p><b>Rezerv</b>, bankanın “bu belgede sorun var” demesidir. Banka rezerv koyarsa ödeme bekler, hatta reddedilebilir.</p><p>Araç, bankadan önce 8 sorun buldu. İşi bu: hatayı <b>belgeler bankaya gitmeden</b> göstermek.</p>", "<p>A <b>discrepancy</b> is the bank saying “something is wrong with this document”. Payment then waits, or is refused.</p><p>The tool found 8 problems first. That is its job: to show errors <b>before the bank sees them</b>.</p>"] },
   { s: "duzeltme", e: ["#bul li:nth-child(2)"], h: ["Ne yanlış, nasıl düzelir?", "What is wrong, and how to fix it"], m: ["<p>Bu sekmede her sorunun ne olduğu, nasıl düzeltileceği ve hangi kurala dayandığı yazıyor.</p><p><b>UCP 600</b>, bankaların akreditifte uyguladığı uluslararası kurallar. <b>Incoterms</b> ise navlunu, sigortayı ve riski kimin üstlendiğini belirler.</p>", "<p>This tab shows each problem, how to fix it and the rule behind it.</p><p><b>UCP 600</b> is the international rule set banks apply to letters of credit. <b>Incoterms</b> set who bears freight, insurance and risk.</p>"] },
   { s: "departman", d: "acente", e: ["#d-acente", "#ep-0", "#ep-1"], h: ["Doğru kişiye sor", "Ask the right person"], m: ["<p>Konşimentoyu gemi şirketinin temsilcisi, yani <b>acente</b> düzenler. Ağırlığı da onun düzeltmesi gerekir. Araç sorunu ona ayırdı ve mesajı yazdı.</p><p>Gmail ya da Outlook’a basınca hazır e-posta açılır. Gönder’e sen basarsın.</p>", "<p>The bill of lading is issued by the <b>carrier’s agent</b>, so the agent must correct the weight. The tool assigned the problem and wrote the message.</p><p>Gmail or Outlook opens a ready e-mail. You press Send.</p>"] },
-  { s: "belgeler", e: ["#bl-gross", "#baslik"], y: duzelt1, h: ["Acente düzeltti: 8 sorun 7’ye iniyor", "The agent fixed it: 8 problems become 7"], m: ["<p>Acente düzeltilmiş konşimentoyu yolladı. Ağırlığı <b>5.280</b> yaptım. Kırmızı kalktı, sayfanın en üstündeki sayı <b>7</b> oldu.</p><p>Kullanım hep böyle: sor, düzelt, sayının düştüğünü gör.</p>", "<p>The agent sent a corrected bill of lading. I changed the weight to <b>5,280</b>. The red is gone and the count at the top of the page is now <b>7</b>.</p><p>That is the routine: ask, correct, watch the count drop.</p>"] },
+  { s: "belgeler", e: ["#bl-gross", "#dosyaDur"], y: duzelt1, h: ["Acente düzeltti: 8 sorun 7’ye iniyor", "The agent fixed it: 8 problems become 7"], m: ["<p>Acente düzeltilmiş konşimentoyu yolladı. Ağırlığı <b>5.280</b> yaptım. Kırmızı kalktı, sayfanın en üstündeki sayı <b>7</b> oldu.</p><p>Kullanım hep böyle: sor, düzelt, sayının düştüğünü gör.</p>", "<p>The agent sent a corrected bill of lading. I changed the weight to <b>5,280</b>. The red is gone and the count at the top of the page is now <b>7</b>.</p><p>That is the routine: ask, correct, watch the count drop.</p>"] },
   { s: "takvim", y: duzelt1, e: ["#bedelTop"], h: ["Düzeltmezsek ne olur?", "What if we do not fix it?"], m: ["<p>Hatayı banka bulursa para gecikir, ek masraf çıkar. Araç bunu kabaca hesaplıyor: yaklaşık <b>1.172 euro</b>.</p><p>Bu bir tahmin. Kutulardaki rakamları değiştirebilirsin.</p>", "<p>If the bank finds the error, payment is delayed and costs arise. The tool gives a rough figure: about <b>EUR 1,172</b>.</p><p>It is an estimate. You can change the numbers in the boxes.</p>"] },
-  { s: "belgeler", y: duzeltHepsi, e: ["#baslik"], h: ["Hepsi düzelince", "When everything is fixed"], m: ["<p>Diğer hatalar da düzeltilmiş olsun: fatura yenilendi, tarihler tuttu, belgeler birbirine uydu. Kırmızı hücre kalmadı.</p><p>Belgeler artık bankaya gidebilir. Son kararı yine banka verir.</p>", "<p>Suppose the other errors are fixed too: the invoice is reissued, the dates work and the documents agree. No red cells remain.</p><p>The documents can go to the bank. The bank still has the final say.</p>"] },
-  { s: "belgeler", y: duzeltHepsi, e: ["#birak"], h: ["Gerçek işte nasıl başlarsın?", "How do you start on a real file?"], m: ["<p>Tabloyu elle doldurman gerekmez. Belgelerin PDF’lerini buraya bırakırsın, araç okuyup doldurur. Sen okunanları kontrol edersin.</p><p><b>Tek cümleyle:</b> Bu araç, ihracat belgelerindeki çelişkileri bankadan önce bulur ve kimin düzelteceğini gösterir.</p>", "<p>You do not have to type the table. Drop the PDFs here, the tool fills it in, and you check what it read.</p><p><b>In one sentence:</b> this tool finds conflicts in export documents before the bank does, and shows who should fix them.</p>"] }
+  { s: "ozet", y: duzeltHepsi, e: ["#baslik"], h: ["Hepsi düzelince", "When everything is fixed"], m: ["<p>Diğer hatalar da düzeltilmiş olsun: fatura yenilendi, tarihler tuttu, belgeler birbirine uydu. Kırmızı hücre kalmadı.</p><p>Belgeler artık bankaya gidebilir. Son kararı yine banka verir.</p>", "<p>Suppose the other errors are fixed too: the invoice is reissued, the dates work and the documents agree. No red cells remain.</p><p>The documents can go to the bank. The bank still has the final say.</p>"] },
+  { s: "ozet", y: duzeltHepsi, e: ["#birak"], h: ["Gerçek işte nasıl başlarsın?", "How do you start on a real file?"], m: ["<p>Tabloyu elle doldurman gerekmez. Belgelerin PDF’lerini buraya bırakırsın, araç okuyup doldurur. Sen okunanları kontrol edersin.</p><p><b>Tek cümleyle:</b> Bu araç, ihracat belgelerindeki çelişkileri bankadan önce bulur ve kimin düzelteceğini gösterir.</p>", "<p>You do not have to type the table. Drop the PDFs here, the tool fills it in, and you check what it read.</p><p><b>In one sentence:</b> this tool finds conflicts in export documents before the bank does, and shows who should fix them.</p>"] }
 ];
 function turBasla() { if (T) return; T = { n: 0, yedek: JSON.parse(JSON.stringify(durum())) }; okunan = null; document.body.classList.add("turda"); turGit(0); }
 function turGit(n) {
@@ -568,12 +629,12 @@ function turCiz() {
   const a = TUR[T.n], i = dil === "tr" ? 0 : 1, son = T.n === TUR.length - 1; $("tur").hidden = false;
   $("tur").innerHTML = `<div class="cubuk"><i style="width:${(T.n + 1) / TUR.length * 100}%"></i></div><small>${T.n + 1} / ${TUR.length}</small><h2 id="tur-h" aria-live="polite">${a.h[i]}</h2>${a.m[i]}<div class="grup">${T.n ? `<button id="tur-g">${i ? "Back" : "Geri"}</button>` : ""}<button id="tur-i">${son ? (i ? "Try it myself" : "Kendim deneyeyim") : (i ? "Next" : "İleri")}</button>${son ? "" : `<button id="tur-c">${i ? "Close" : "Kapat"}</button>`}</div>`;
   $("tur").scrollTop = 0;
-  const n = T.n; requestAnimationFrame(() => { if (!T || T.n !== n) return; document.querySelectorAll(".isaret").forEach(e => e.classList.remove("isaret")); const l = (a.e ?? []).map(q => document.querySelector(q)).filter(Boolean); l.forEach(e => e.classList.add("isaret")); const hd = l.find(e => e.id === "ep-0") ?? l[0]; if (hd && !hd.closest("#karar")) hd.scrollIntoView({ block: innerWidth <= 600 || /^(thead|sart-|ep-)/.test(hd.id) ? "start" : "center", inline: "center" }); else scrollTo(0, 0); });
+  const n = T.n; requestAnimationFrame(() => { if (!T || T.n !== n) return; document.querySelectorAll(".isaret").forEach(e => e.classList.remove("isaret")); const l = (a.e ?? []).map(q => document.querySelector(q)).filter(Boolean); l.forEach(e => e.classList.add("isaret")); const hd = l.find(e => e.id === "ep-0") ?? l[0]; if (hd && hd.id !== "baslik") hd.scrollIntoView({ block: innerWidth <= 600 || /^(thead|sart-|ep-)/.test(hd.id) ? "start" : "center", inline: "center" }); else scrollTo(0, 0); });
 }
 function turBitir(dene) {
   const y = T.yedek; T = null; $("tur").hidden = true; document.body.classList.remove("turda"); document.querySelectorAll(".isaret").forEach(e => e.classList.remove("isaret"));
   ({ D, ornek, kok, G, I, dep, taslak, dosya } = y); $("sartk").open = false; if (dene && ornek) { D = V.ORNEK.hatali(); I = ORNEK_IS(); ornek = "hatali"; }
-  sekmeAc("belgeler", true); kur(); scrollTo(0, 0); $("tur-b").focus();
+  sekmeAc("ozet", true); kur(); scrollTo(0, 0); $("tur-b").focus();
 }
 addEventListener("keydown", e => { if (T && e.key === "Escape") turBitir(); });
 // Süzgeç yalnız çelişen hücre varken çalışır; yoksa tablo boş kalırdı
@@ -586,14 +647,21 @@ function kartCiz(rz, uy, bakilan) {
   const TR = dil === "tr", kot = R.filter(r => ["rezerv", "uyari"].includes(r.durum));
   $("kartlar").setAttribute("aria-label", TR ? "Dosyadaki belgeler" : "Documents in the file");
   $("kartlar").innerHTML = sutun().map(b => {
-    const l = kot.filter(r => r.hucre.some(h => h.startsWith(b + "."))), dolu = Object.entries(D[b]).some(([a, v]) => a !== "tur" && v), ag = l.some(r => r.durum === "rezerv"), h = l[0]?.hucre.find(h => h.startsWith(b + ".")) ?? `${b}.${Object.keys(D[b]).find(a => a !== "tur")}`;
-    return `<button data-git="${h}" class="${!dolu ? "" : ag ? "k-rez" : l.length ? "k-uy" : "k-ok"}"><b>${esc(belAd(b)[dil])}</b><small>${!dolu ? "" : IKO[l.length ? "uyar" : "ok"]}${!dolu ? (TR ? "Bilgi yok" : "No details") : l.length ? (TR ? `${l.length} sorun` : `${l.length} problem${l.length > 1 ? "s" : ""}`) : (TR ? "Sorun yok" : "No problem")}</small></button>`;
+    const l = kot.filter(r => r.hucre.some(h => h.startsWith(b + "."))), dolu = Object.entries(D[b]).some(([a, v]) => a !== "tur" && v), h = l[0]?.hucre.find(h => h.startsWith(b + ".")) ?? `${b}.${Object.keys(D[b]).find(a => a !== "tur")}`;
+    return `<button data-git="${h}" class="${!dolu ? "k-bos" : l.length ? "k-var" : "k-ok"}"><b>${esc(belAd(b)[dil])}</b><small>${dolu && !l.length ? IKO.ok : ""}${!dolu ? (TR ? "Bilgi yok" : "No details") : l.length ? (TR ? `${l.length} sorun` : `${l.length} problem${l.length > 1 ? "s" : ""}`) : (TR ? "Sorun yok" : "No problem")}</small></button>`;
   }).join("");
+  const dur = !bakilan ? "bos" : rz ? "kotu" : uy ? "orta" : "iyi", sirali = [...kot].sort((a, b) => (a.durum === "uyari") - (b.durum === "uyari"));
+  $("sonuc").className = "sonuc " + dur; $("sonucSim").innerHTML = dur === "bos" ? SIM.belgeler : dur === "iyi" ? IKO.ok : IKO.uyar;
+  $("sonucAlt").textContent = dur === "bos" ? (TR ? "Belgelerini yükle, araç okuyup karşılaştırsın. Elinde belge yoksa örnek dosyayla dene." : "Upload your documents and the tool reads and compares them. No documents at hand? Try the sample file.") : dur === "iyi" ? (TR ? "Belgeler birbiriyle uyumlu görünüyor. Son kararı banka ya da gümrük verir." : "The documents look consistent. The bank or customs has the final say.") : rz ? (TR ? "Belgeleri göndermeden önce bunların düzelmesi gerekiyor." : "These need fixing before the documents go out.") : (TR ? "Göndermeden önce bu noktaları kontrol et." : "Check these points before sending.");
+  $("dosyaAd").textContent = D.ci.inv || D.pi.inv || (doluMu(D) ? (TR ? "Numarasız dosya" : "File without a number") : TR ? "Yeni dosya" : "New file");
+  $("dosyaDur").className = "durum " + dur; $("dosyaDur").textContent = dur === "bos" ? (TR ? "Belge bekleniyor" : "Waiting for documents") : dur === "iyi" ? (TR ? "Çelişki yok" : "No conflicts") : rz ? (TR ? `${rz} ${yon === "ith" ? "uyuşmazlık" : "rezerv riski"}` : `${rz} ${yon === "ith" ? "mismatch" + (rz > 1 ? "es" : "") : "discrepancy risk" + (rz > 1 ? "s" : "")}`) : (TR ? `${uy} teyit` : `${uy} to confirm`);
+  $("ozk").hidden = !bakilan; $("oncBas").textContent = kot.length ? (TR ? "Önce bunları düzelt" : "Fix these first") : TR ? "Düzeltilecek bir şey yok" : "Nothing to fix"; $("kartBas").textContent = TR ? "Belgeler" : "Documents"; $("yakBas").textContent = TR ? "Yaklaşan tarihler" : "Coming up";
+  $("once").innerHTML = sirali.slice(0, 5).map(r => `<li><button ${r.hucre.length ? `data-git="${r.hucre[0]}"` : 'data-sek="duzeltme"'}><span class="nk ${r.durum}"></span><span><b>${esc(KONU[r.id][TR ? 0 : 1])}</b><span>${esc(r.m(dil))}</span></span><span class="ok2" aria-hidden="true">${svg('<path d="m9 5 7 7-7 7"/>')}</span></button></li>`).join("") + (kot.length > 5 ? `<li class="hepsi"><button data-sek="duzeltme">${TR ? `Hepsini gör (${kot.length})` : `See all (${kot.length})`}</button></li>` : "") || `<li class="bosluk">${TR ? "Dosyayı Programlar sekmesinden rapor olarak alabilirsin." : "You can export the file as a report from the Programs tab."}</li>`;
   const sec = q => (o => o ? o[TR ? 1 : 2] ?? o[1] : "")((SART.find(s => s[0] === q)?.[3] || []).find?.(o => o[0] === D.sart[q]));
   $("sartOz").textContent = [sec("pay"), D.sart.latest && V.lcMi(D) && `${TR ? "son yükleme" : "latest shipment"} ${tr(E.gun(D.sart.latest))}`, D.sart.dest && sec("dest"), D.sart.cert && sec("cert"), D.sart.arrive && `${TR ? "varış" : "arrival"} ${tr(E.gun(D.sart.arrive))}`].filter(Boolean).join(", ");
-  $("ozet").hidden = $("ilerle").hidden = $("kartlar").hidden = !bakilan; $("birak").classList.toggle("bosken", !bakilan);
-  const i = $("ilerle"); i.dataset.i = !bakilan ? "sec" : rz + uy ? "duzeltme" : "programlar";
-  i.textContent = !bakilan ? (TR ? "Belge yükle" : "Upload documents") : rz + uy ? (TR ? "Düzeltilecekleri gör" : "See what to fix") : (TR ? "Dosyayı dışarı ver" : "Export the file");
+  $("ozet").hidden = !bakilan; $("birak").classList.toggle("bosken", !bakilan);
+  const i = $("ilerle"); i.dataset.i = !bakilan ? "ornek" : rz + uy ? "duzeltme" : "programlar";
+  i.textContent = !bakilan ? (TR ? "Örnek dosyayla dene" : "Try a sample file") : rz + uy ? (TR ? "Düzeltilecekleri gör" : "See what to fix") : (TR ? "Dosyayı dışarı ver" : "Export the file");
 }
 // ---- Dosyalarım: birden çok sevkiyat, bu tarayıcıda
 const KEY2 = "evrak-kontrol-dosyalar", yeniId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -706,7 +774,7 @@ async function dosyalar(l) {
     } catch (h) { kotu.push([f.name, h instanceof SyntaxError ? "yedek" : typeof h === "string" ? h : h?.name === "PasswordException" ? "sifre" : "hata"]); }
     if (no !== surum) return;
   }
-  okunan = { ok, kotu }; birakYaz(); sekmeAc("belgeler", true);
+  okunan = { ok, kotu }; birakYaz(); sekmeAc("ozet", true);
   if (ok.some(g => g.b) && (ornek || kok || !doluMu(D))) { aktar(); scrollTo(0, 0); } // örnek ya da boş dosya: sonuç hemen görünsün
   else { onayCiz(); $("onay").scrollIntoView({ block: "nearest" }); }
 }
@@ -745,7 +813,7 @@ addEventListener("change", e => {
 const dosyaMi = e => [...(e.dataTransfer?.types ?? [])].includes("Files");
 addEventListener("dragover", e => { if (dosyaMi(e)) { e.preventDefault(); $("birak").classList.add("ust-gel"); } });
 addEventListener("dragleave", e => { if (!e.relatedTarget) $("birak").classList.remove("ust-gel"); });
-addEventListener("drop", e => { if (!dosyaMi(e)) return; e.preventDefault(); $("birak").classList.remove("ust-gel"); sekmeAc("belgeler", true); dosyalar(e.dataTransfer.files); });
+addEventListener("drop", e => { if (!dosyaMi(e)) return; e.preventDefault(); $("birak").classList.remove("ust-gel"); sekmeAc("ozet", true); dosyalar(e.dataTransfer.files); });
 function yukle(s) { sade = false; // s yoksa ya da bozuksa örnek dosya açılır
   G = varsayilan(); for (const k in G) if (typeof s?.G?.[k] === "string") G[k] = s.G[k];
   I = {}; if (s?.I && typeof s.I === "object") { for (const k in s.I) if (KONU[k] && Array.isArray(s.I[k]?.n)) I[k] = { d: DEP.some(q => q[0] === s.I[k].d) ? s.I[k].d : undefined, s: s.I[k].s, n: s.I[k].n.filter(Array.isArray) }; } else if (!s?.D) I = ORNEK_IS();
