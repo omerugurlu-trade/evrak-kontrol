@@ -257,6 +257,8 @@ main .pan .kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(15
 .yanalt{position:absolute;top:12px;right:10px;color:var(--yanyazi)}.yanalt>#tur-b,.yanalt>#tema,.yanalt>#kur{display:none}#menu .dar{display:grid}#menuAd .genis{display:none}#yan #dilb{display:inline-flex}#ana{padding:12px 14px 0}#ustb{margin-bottom:12px}.marka{padding-inline-end:120px}
 .ozk{grid-template-columns:minmax(0,1fr)}.sonuc dl{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){#ustb .grup{width:100%;flex-wrap:nowrap;justify-content:space-between}#ustb button,.menu summary{font-size:14px;padding-inline:10px}.sonuc{grid-template-columns:auto minmax(0,1fr);padding:18px 16px;gap:12px 14px}.sim{width:44px;height:44px;align-self:start}.sim .iko{width:22px;height:22px}main #ilerle{grid-column:1/-1}.sonuc dl{margin-top:4px;padding-top:12px}.sonuc dd{font-size:17px}#sonuc dl>div.ikinci{display:block}main>section:not(#p-ozet){padding:16px 14px 20px;margin-inline:-6px}.menu>span{inset-inline:0 auto}.birak.bosken{padding:32px 18px}main .pan .kartlar{grid-template-columns:1fr 1fr}#neden{top:60px}.pan{padding:16px 14px}}
+td textarea{display:block;width:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;line-height:1.35;padding:8px 10px;resize:none;field-sizing:content;min-height:34px;overflow:hidden;overflow-wrap:anywhere}
+@media(max-width:1500px){td textarea{font-size:14px;padding-inline:8px}}@media(max-width:600px){td textarea{font-size:16px;min-height:44px}td input,td select{padding-inline:8px}}
 </style>
 </head>
 <body>
@@ -431,6 +433,7 @@ const day = k => { const r = typeof k === "string" ? k : k[dil]; return dil === 
 function girdi(b, a, ad, tur) {
   const id = `${b}-${a}`, v = D[b][a], et = `id="${id}" data-b="${b}" data-a="${a}" aria-label="${esc(ad)}"`;
   if (Array.isArray(tur)) return `<select ${et}>${tur.map(([d, t, e]) => `<option value="${d}"${d === v ? " selected" : ""}>${esc(dil === "tr" ? t : e ?? t)}</option>`).join("")}</select>`;
+  if (["seller", "buyer", "desc"].includes(a) && b !== "sart") return `<textarea ${et} rows="${Math.min(3, Math.max(1, Math.ceil(v.length / 17)))}" autocomplete="off" spellcheck="false" title="${esc(v)}">${esc(v)}</textarea>`; // uzun adlar kesilmesin
   return `<input ${et} type="${tur === "d" ? "date" : "text"}"${tur === "n" ? ' inputmode="decimal" data-n="1"' : ""} autocomplete="off" value="${esc(tur === "n" ? n(v, a === "price") : v)}" title="${esc(v)}">`;
 }
 function kur() {
@@ -438,7 +441,7 @@ function kur() {
   const kalan = EKLER.filter(k => !bel.includes(k));
   $("ek-ad").textContent = dil === "tr" ? "Belge ekle" : "Add a document"; $("ek-sec").innerHTML = `<option value="">${dil === "tr" ? "Listeden seç" : "Choose from the list"}</option>` + kalan.map(k => `<option value="${k}">${esc(belAd(k)[dil])}</option>`).join(""); $("ek-sec").disabled = !kalan.length;
   $("ek-not").textContent = dil === "tr" ? "Hava, kara ve demiryolu belgesi için taşıma sütunundaki “Belge türü”nü değiştir." : "For air, road or rail documents, change “Document type” in the transport column.";
-  $("tabloKap").firstElementChild.style.minWidth = Math.max(900, 128 + bel.length * (bel.length > 6 ? 140 : 128)) + "px";
+  $("tabloKap").firstElementChild.style.minWidth = (innerWidth <= 600 ? 104 + bel.length * 158 : Math.max(900, 128 + bel.length * (bel.length > 6 ? 140 : 128))) + "px";
   document.documentElement.lang = dil;
   $("sekme").innerHTML = SEKME.map(k => `<button role="tab" id="s-${k}" data-s="${k}" aria-controls="p-${k}">${SIM[k]}<span>${t["s_" + k]}</span><b hidden></b></button>`).join(""); sekmeAc(simdi());
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t[e.dataset.t]);
@@ -508,7 +511,7 @@ function yenile() {
   const g = Object.fromEntries(BEDEL.map(x => [x[0], E.sayi(G[x[0]]) ?? 0])), tutar = E.sayi(D.ci.amount);
   $("bedel").hidden = !rz || tutar == null;
   $("bedelTop").textContent = `${Math.round(V.bedel ? V.bedel(g) : (tutar ?? 0) * g.faiz / 100 * g.gun / 365 + g.banka + g.ek).toLocaleString(TR ? "tr-TR" : "en-GB")} ${D.ci.cur}`;
-  for (const [k, c] of [["duzeltme", rz + uy], ["departman", R.filter(acik).length]]) { const e = $("s-" + k).querySelector("b"); e.textContent = c; e.hidden = !c; }
+  for (const [k, c] of [["duzeltme", rz || uy]]) { const e = $("s-" + k).querySelector("b"); e.textContent = c; e.hidden = !c; }
   sadeCiz(); departman(); kartCiz(rz, uy, bakilan); { const o = document.activeElement; if (o?.dataset?.b && !$("neden").hidden) nedenAc(o); }
   const lc = V.lcMi(D), yuk = E.gun(D.bl.date), sy = E.gun(D.sart.latest), ib = E.gun(D.sart.present);
   const P = k => E.gun(D.sart[k]), si = ith ? V.sonIade(D) : null;
@@ -636,6 +639,7 @@ function turBitir(dene) {
   ({ D, ornek, kok, G, I, dep, taslak, dosya } = y); $("sartk").open = false; if (dene && ornek) { D = V.ORNEK.hatali(); I = ORNEK_IS(); ornek = "hatali"; }
   sekmeAc("ozet", true); kur(); scrollTo(0, 0); $("tur-b").focus();
 }
+addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.("td textarea")) e.preventDefault(); });
 addEventListener("keydown", e => { if (T && e.key === "Escape") turBitir(); });
 // Süzgeç yalnız çelişen hücre varken çalışır; yoksa tablo boş kalırdı
 function sadeCiz() {
@@ -652,11 +656,11 @@ function kartCiz(rz, uy, bakilan) {
   }).join("");
   const dur = !bakilan ? "bos" : rz ? "kotu" : uy ? "orta" : "iyi", sirali = [...kot].sort((a, b) => (a.durum === "uyari") - (b.durum === "uyari"));
   $("sonuc").className = "sonuc " + dur; $("sonucSim").innerHTML = dur === "bos" ? SIM.belgeler : dur === "iyi" ? IKO.ok : IKO.uyar;
-  $("sonucAlt").textContent = dur === "bos" ? (TR ? "Belgelerini yükle, araç okuyup karşılaştırsın. Elinde belge yoksa örnek dosyayla dene." : "Upload your documents and the tool reads and compares them. No documents at hand? Try the sample file.") : dur === "iyi" ? (TR ? "Belgeler birbiriyle uyumlu görünüyor. Son kararı banka ya da gümrük verir." : "The documents look consistent. The bank or customs has the final say.") : rz ? (TR ? "Belgeleri göndermeden önce bunların düzelmesi gerekiyor." : "These need fixing before the documents go out.") : (TR ? "Göndermeden önce bu noktaları kontrol et." : "Check these points before sending.");
+  $("sonucAlt").textContent = dur === "bos" ? (TR ? "Belgelerini yükle, araç okuyup karşılaştırsın. Elinde belge yoksa örnek dosyayla dene." : "Upload your documents and the tool reads and compares them. No documents at hand? Try the sample file.") : dur === "iyi" ? (TR ? "Belgeler birbiriyle uyumlu görünüyor. Son kararı banka ya da gümrük verir." : "The documents look consistent. The bank or customs has the final say.") : rz ? (TR ? `Belgeleri göndermeden önce düzelmeleri gerekiyor.${uy ? ` Ayrıca ${uy} nokta teyit edilmeli.` : ""}` : `Fix them before the documents go out.${uy ? ` ${uy} more point${uy > 1 ? "s" : ""} to confirm.` : ""}`) : (TR ? "Göndermeden önce bu noktaları kontrol et." : "Check these points before sending.");
   $("dosyaAd").textContent = D.ci.inv || D.pi.inv || (doluMu(D) ? (TR ? "Numarasız dosya" : "File without a number") : TR ? "Yeni dosya" : "New file");
   $("dosyaDur").className = "durum " + dur; $("dosyaDur").textContent = dur === "bos" ? (TR ? "Belge bekleniyor" : "Waiting for documents") : dur === "iyi" ? (TR ? "Çelişki yok" : "No conflicts") : rz ? (TR ? `${rz} ${yon === "ith" ? "uyuşmazlık" : "rezerv riski"}` : `${rz} ${yon === "ith" ? "mismatch" + (rz > 1 ? "es" : "") : "discrepancy risk" + (rz > 1 ? "s" : "")}`) : (TR ? `${uy} teyit` : `${uy} to confirm`);
   $("ozk").hidden = !bakilan; $("oncBas").textContent = kot.length ? (TR ? "Önce bunları düzelt" : "Fix these first") : TR ? "Düzeltilecek bir şey yok" : "Nothing to fix"; $("kartBas").textContent = TR ? "Belgeler" : "Documents"; $("yakBas").textContent = TR ? "Yaklaşan tarihler" : "Coming up";
-  $("once").innerHTML = sirali.slice(0, 5).map(r => `<li><button ${r.hucre.length ? `data-git="${r.hucre[0]}"` : 'data-sek="duzeltme"'}><span class="nk ${r.durum}"></span><span><b>${esc(KONU[r.id][TR ? 0 : 1])}</b><span>${esc(r.m(dil))}</span></span><span class="ok2" aria-hidden="true">${svg('<path d="m9 5 7 7-7 7"/>')}</span></button></li>`).join("") + (kot.length > 5 ? `<li class="hepsi"><button data-sek="duzeltme">${TR ? `Hepsini gör (${kot.length})` : `See all (${kot.length})`}</button></li>` : "") || `<li class="bosluk">${TR ? "Dosyayı Programlar sekmesinden rapor olarak alabilirsin." : "You can export the file as a report from the Programs tab."}</li>`;
+  $("once").innerHTML = sirali.slice(0, 5).map(r => `<li><button ${r.hucre.length ? `data-git="${r.hucre[0]}"` : 'data-sek="duzeltme"'}><span class="nk ${r.durum}"></span><span><b>${esc(KONU[r.id][TR ? 0 : 1])}</b><span>${esc(r.m(dil))}</span></span><span class="ok2" aria-hidden="true">${svg('<path d="m9 5 7 7-7 7"/>')}</span></button></li>`).join("") + (kot.length > 5 ? `<li class="hepsi"><button data-sek="duzeltme">${TR ? "Hepsini gör" : "See all"}</button></li>` : "") || `<li class="bosluk">${TR ? "Dosyayı Programlar sekmesinden rapor olarak alabilirsin." : "You can export the file as a report from the Programs tab."}</li>`;
   const sec = q => (o => o ? o[TR ? 1 : 2] ?? o[1] : "")((SART.find(s => s[0] === q)?.[3] || []).find?.(o => o[0] === D.sart[q]));
   $("sartOz").textContent = [sec("pay"), D.sart.latest && V.lcMi(D) && `${TR ? "son yükleme" : "latest shipment"} ${tr(E.gun(D.sart.latest))}`, D.sart.dest && sec("dest"), D.sart.cert && sec("cert"), D.sart.arrive && `${TR ? "varış" : "arrival"} ${tr(E.gun(D.sart.arrive))}`].filter(Boolean).join(", ");
   $("ozet").hidden = !bakilan; $("birak").classList.toggle("bosken", !bakilan);
