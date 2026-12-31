@@ -15,7 +15,7 @@
     if (i >= 0) {
       const ayirici = s[i], son = s.length - i - 1;
       const tek = s.split(/[.,]/).length === 2, tekrar = s.split(ayirici).length > 2;
-      const binlik = tekrar || (tek && son === 3 && !birimFiyat && !/^-?0[.,]/.test(s));
+      const binlik = tekrar || (tek && son === 3 && !birimFiyat && !/^-?(0|\d{4,})[.,]/.test(s));
       s = binlik ? s.replace(/[.,]/g, "") : s.slice(0, i).replace(/[.,]/g, "") + "." + s.slice(i + 1);
     }
     const n = Number(s);
@@ -47,6 +47,19 @@
     if (d.sart.pay !== "lc" || yuk == null) return null;
     return vade == null ? yuk + sure : Math.min(yuk + sure, vade);
   }
+
+  // Konşimento alıcısı: "TO ORDER OF SHIPPER" -> { emir: true, kim: "SHIPPER" }. "TO ORDER" tek başına yükletenin emrine sayılır (ISBP 745 E13)
+  function konsinye(v) {
+    const s = sade(v); if (!s) return null;
+    const emir = /\b(TO (THE )?ORDER|OR ORDER|EMRINE)\b/.test(s);
+    let kim = s.replace(/\b(MADE OUT|CONSIGNED|ISSUED)\b/g, " ").replace(/\b(TO )?(THE )?ORDER( OF)?\b|\bOR ORDER\b|\bEMRINE\b|\b(AND )?(BLANK ENDORSED|ENDORSED IN BLANK|BEYAZ CIROLU)\b/g, " ").replace(/\s+/g, " ").replace(/^ ?(TO|THE) /, "").trim();
+    if (emir && (!kim || /^(THE )?(SHIPPER|BENEFICIARY|YUKLETEN|LEHTAR|IHRACATCI)(IN)?$/.test(kim))) kim = "SHIPPER";
+    if (/^(THE )?(APPLICANT|BUYER|AMIR|ALICI)(IN)?$/.test(kim)) kim = "APPLICANT";
+    if (/^(THE )?(ISSUING BANK|OPENING BANK|AMIR BANKA)(NIN)?$/.test(kim)) kim = "BANK";
+    return { emir, kim };
+  }
+  const listeOku = v => { try { const l = JSON.parse(v || "[]"); return Array.isArray(l) ? l.filter(q => q && typeof q.ad === "string").slice(0, 40).map(q => ({ b: String(q.b ?? ""), ad: q.ad, o: String(q.o ?? 0), k: String(q.k ?? 0), h: q.h ? "1" : "" })) : []; } catch { return []; } };
+  const nushaYaz = (q, dil) => { const o = sayi(q.o) ?? 0, k = sayi(q.k) ?? 0, l = []; if (o) l.push(dil === "tr" ? `${o} asıl` : `${o} original${o > 1 ? "s" : ""}`); if (k) l.push(dil === "tr" ? `${k} kopya` : `${k} cop${k > 1 ? "ies" : "y"}`); return l.join(dil === "tr" ? ", " : " and ") || (dil === "tr" ? "tam takım" : "full set"); };
 
   function kontrolEt(d) {
     const S = d.sart, LC = S.pay === "lc", ref = LC ? "lc" : "pi";
@@ -154,7 +167,7 @@
     // 10-11 Mal tanımı
     {
       const ad = { tr: "Mal tanımı faturada karşılık buluyor", en: "Goods description on the invoice corresponds" }, k = LC ? "UCP 600 md. 18(c)" : "Proforma";
-      const l = sade(d[ref].desc), c = sade(d.ci.desc);
+      const yuz = v => sade(v).replace(/(\d) ?(PCT|PERCENT|PER CENT)\b/g, "$1%"), l = yuz(d[ref].desc).replace(/\b(OF|AND|THE)\b/g, " "), c = yuz(d.ci.desc);
       const eksik = l.split(" ").filter(w => w && !c.split(" ").includes(w));
       if (!l || !c) yok("tanim", ad, k);
       else if (eksik.length) ekle("tanim", ad, k, LC ? "rezerv" : "uyari", dil => dil === "tr" ? `Faturada bulunmayan sözcükler: ${eksik.join(", ")}.` : `Words missing from the invoice: ${eksik.join(", ")}.`, ["ci.desc", ref + ".desc"], iki(() => "Faturadaki tanımı akreditifteki gibi yaz.", () => "Word the invoice description as in the credit."));
@@ -252,6 +265,64 @@
       else if ([0, 6].includes(new Date(son * 864e5).getUTCDay())) ekle("hafta", ad, k, "bilgi", iki((n, t) => `${t(son)} hafta sonu. Süre bankanın açık olduğu ilk güne uzar ama riske girme, önceki cumaya yetiştir.`, (n, t) => `${t(son)} is a weekend. The deadline moves to the next banking day, but aim for the Friday before.`), ["sart.expiry"]);
       else ekle("hafta", ad, k, "ok", iki(() => "Hafta içi. Resmî tatiller kontrol edilmez.", () => "A weekday. Public holidays are not checked."));
     }
+    // Akreditifin konşimento şartları, akreditif numarası ve istenen belge listesi
+    const tur = d.bl.tur || "bl", TM = { bl: "20(c)", swb: "21(c)", awb: "23(c)", cmr: "24(e)", cim: "24(e)" }[tur];
+    const icerir = (a, b) => { a = bitisik(a); b = bitisik(b); return !!a && !!b && (a.includes(b) || b.includes(a)); };
+    {
+      const ad = { tr: "Konşimento akreditifte istenen alıcıya düzenlenmiş", en: "Bill of lading consigned as the credit requires" }, k = "UCP 600 md. 14(d)" + (tur === "bl" ? ", ISBP 745 E12-E13" : "");
+      const l = konsinye(d.lc.cons), b = konsinye(d.bl.cons), h = ["bl.cons", "lc.cons"], TR = (tr, en) => dil => dil === "tr" ? tr : en;
+      const iste = iki(() => `Acenteden alıcı kutusu “${d.lc.cons}” olan konşimento iste.`, () => `Ask the agent for a B/L with “${d.lc.cons}” in the consignee box.`);
+      if (!LC || !l || !b) yok("konsinye", ad, k);
+      else {
+        const ayni = l.kim === "SHIPPER" ? b.kim === "SHIPPER" || icerir(b.kim, d.ci.seller || d.lc.seller) : l.kim === "APPLICANT" ? b.kim === "APPLICANT" || icerir(b.kim, d.lc.buyer) : l.kim === "BANK" ? null : icerir(b.kim, l.kim);
+        if (tur === "bl" && l.emir !== b.emir) ekle("konsinye", ad, k, "rezerv", TR(`Akreditif “${d.lc.cons}” istiyor, konşimentoda “${d.bl.cons}” yazıyor. ` + (l.emir ? "Belge emre değil, ada düzenlenmiş." : "Belge ada olmalıyken emre düzenlenmiş."), `The credit calls for “${d.lc.cons}”, the B/L shows “${d.bl.cons}”. ` + (l.emir ? "It is a straight consignment, not to order." : "It is to order, but should name the party directly.")), h, iste);
+        else if (tur !== "bl" && l.emir) ekle("konsinye", ad, k, "bilgi", TR(`Akreditif “${d.lc.cons}” istiyor ama bu tür taşıma belgesi emre düzenlenmez. Şartı bankayla netleştir.`, `The credit calls for “${d.lc.cons}”, but this type of transport document is not issued to order. Settle the term with the bank.`), h);
+        else if (ayni === null) ekle("konsinye", ad, k, "bilgi", TR(`Akreditif amir bankayı istiyor, konşimentoda “${d.bl.cons}” yazıyor. Adın akreditifi açan banka olduğunu gözle doğrula.`, `The credit names the issuing bank, the B/L shows “${d.bl.cons}”. Check by eye that this is the issuing bank.`), h);
+        else if (!ayni) ekle("konsinye", ad, k, "rezerv", TR(`Akreditif “${d.lc.cons}” istiyor, konşimentoda “${d.bl.cons}” yazıyor.`, `The credit calls for “${d.lc.cons}”, the B/L shows “${d.bl.cons}”.`), h, iste);
+        else ekle("konsinye", ad, k, "ok", () => d.bl.cons);
+      }
+      const ad2 = { tr: "Emre yazılı konşimento ciro edilmiş", en: "Order bill of lading is endorsed" }, k2 = "ISBP 745 E13";
+      if (tur !== "bl"); else if (!LC || !b?.emir || !(b.kim === "SHIPPER" || icerir(b.kim, d.ci.seller || d.lc.seller))) yok("ciro", ad2, k2);
+      else if (d.bl.ciro === "yes") ekle("ciro", ad2, k2, "ok", TR("Yükletenin cirosu var.", "Endorsed by the shipper."));
+      else ekle("ciro", ad2, k2, d.bl.ciro === "no" ? "rezerv" : "uyari", d.bl.ciro === "no" ? TR("Konşimento yükletenin emrine düzenlenmiş ama arkası ciro edilmemiş.", "The B/L is to the shipper’s order but is not endorsed.") : TR("Konşimento yükletenin emrine düzenlenmiş. Arkasındaki ciro ön yüzden görülemez.", "The B/L is to the shipper’s order. The endorsement on the back cannot be seen from the front."), ["bl.ciro"],
+        TR("Asıl konşimentoların arkasını firma kaşesi ve imzasıyla ciro et, sonra “Arka ciro”yu “Var” yap.", "Endorse the back of the original B/Ls with the company stamp and signature, then set “Endorsement” to “Yes”."));
+    }
+    {
+      const ad = { tr: "İhbar tarafı akreditifteki gibi", en: "Notify party as the credit requires" }, k = "UCP 600 md. 14(d), 14(j)" + (tur === "bl" ? ", ISBP 745 E14" : "");
+      const adi = v => { const x = sade(v).replace(/^THE /, ""); return /^(APPLICANT|BUYER|AMIR|ALICI)$/.test(x) ? d.lc.buyer || "APPLICANT" : v; };
+      const p = String(d.lc.notify ?? "").split(/\s+(?:and|ve)\s+|\s*[+;]\s*/i), l = p.length > 1 && p.some(x => adi(x) !== x) ? p.map(adi) : [adi(d.lc.notify ?? "")], b = /^SAME AS CONSIGNEE/.test(sade(d.bl.notify)) ? d.bl.cons : d.bl.notify;
+      if (!LC || !bitisik(d.lc.notify) || (!bitisik(b) && !bitisik(d.bl.cons))) yok("ihbar", ad, k);
+      else {
+        const eksik = l.filter(x => !icerir(b, x) && !(sade(x) === "APPLICANT" && bitisik(b)));
+        if (eksik.length) ekle("ihbar", ad, k, "rezerv", dil => bitisik(b) ? (dil === "tr" ? `Akreditif ihbar tarafı olarak ${eksik.join(", ")} istiyor, konşimentoda ${b} yazıyor.` : `The credit requires ${eksik.join(", ")} as notify party, the B/L shows ${b}.`) : (dil === "tr" ? `Akreditif ihbar tarafı olarak ${eksik.join(", ")} istiyor, konşimentoda bu kutu boş.` : `The credit requires ${eksik.join(", ")} as notify party; the box on the B/L is empty.`), ["bl.notify", "lc.notify"],
+          iki(() => "Acenteden ihbar kutusunun düzeltilmesini iste. Alıcının adresi yazılıyorsa o da akreditifteki gibi olmalı.", () => "Ask the agent to correct the notify box. If the applicant’s address is shown, it must also match the credit."));
+        else ekle("ihbar", ad, k, "ok", () => b);
+      }
+    }
+    {
+      const ad = { tr: "Aktarma akreditif şartına uyuyor", en: "Transhipment fits the credit" }, k = `UCP 600 md. ${TM}`, kont = !!(d.bl.cont || "").trim();
+      if (!LC || S.trans !== "no" || !d.bl.trans) yok("aktarma", ad, k);
+      else if (d.bl.trans === "no") ekle("aktarma", ad, k, "ok", iki(() => "Aktarma yok.", () => "No transhipment."));
+      else if (!["bl", "swb"].includes(tur)) ekle("aktarma", ad, k, "ok", iki(() => "Akreditif aktarmayı yasaklasa da bu tür taşıma belgesinde aktarma kaydı kabul edilir. Bütün yol tek belgede olmalı.", () => "Even if the credit prohibits it, transhipment is acceptable on this type of transport document, provided one document covers the whole carriage."));
+      else if (kont) ekle("aktarma", ad, k, "ok", iki(() => "Akreditif aktarmayı yasaklıyor ama yük konteynerde. Bütün yol tek konşimentodaysa aktarma kaydı kabul edilir.", () => "The credit prohibits transhipment, but the cargo is in a container. It is acceptable if one B/L covers the whole carriage."));
+      else ekle("aktarma", ad, k, "rezerv", iki(() => "Akreditif aktarmayı yasaklıyor, konşimentoda aktarma var ve konteyner numarası görünmüyor.", () => "The credit prohibits transhipment, the B/L shows it, and no container number appears."), ["bl.trans", "sart.trans"], iki(() => "Yük konteynerdeyse numarasını konşimentoya yazdır. Değilse alıcıdan akreditif değişikliği iste.", () => "If the cargo is in a container, have its number shown on the B/L. If not, ask the buyer for an amendment."));
+    }
+    {
+      const ad = { tr: "Akreditif numarası belgelerde doğru", en: "Credit number is right on the documents" }, k = { tr: "Akreditif şartı, UCP 600 md. 14(d)", en: "Credit terms, UCP 600 art. 14(d)" };
+      const B = ["ci", "pl", "bl", "ins"], ana = bitisik(d.lc.lcno), iste = S.lcnoreq === "yes", dolu = B.filter(b => Object.entries(d[b]).some(([a, v]) => a !== "tur" && a !== "lcno" && v)), var_ = B.filter(b => bitisik(d[b].lcno));
+      const yanlis = var_.filter(b => bitisik(d[b].lcno) !== ana), eksik = iste ? dolu.filter(b => !bitisik(d[b].lcno)) : [];
+      if (!LC || !ana || (!var_.length && !eksik.length)) yok("lcno", ad, k);
+      else if (yanlis.length || eksik.length) ekle("lcno", ad, k, iste ? "rezerv" : "uyari", dil => [yanlis.length && `${dil === "tr" ? "Akreditif" : "Credit"} ${d.lc.lcno}; ` + yanlis.map(b => `${BELGE[b][dil]} ${d[b].lcno}`).join(", ") + ".", eksik.length && (dil === "tr" ? `Akreditif numaranın bütün belgelerde yazmasını istiyor. Yazmayan: ${eksik.map(b => BELGE[b].tr).join(", ")}.` : `The credit wants its number on all documents. Missing on: ${eksik.map(b => BELGE[b].en).join(", ")}.`)].filter(Boolean).join(" "),
+        ["lc.lcno", ...yanlis, ...eksik].map(b => b.includes(".") ? b : b + ".lcno"), iki(() => "Belgeyi düzenleyenden numarayı akreditifteki gibi yazmasını iste.", () => "Have the issuer show the number exactly as in the credit."));
+      else ekle("lcno", ad, k, "ok", () => d.lc.lcno);
+    }
+    {
+      const ad = { tr: "Akreditifin istediği belgeler hazır", en: "Documents required by the credit are ready" }, k = "UCP 600 md. 17", l = listeOku(S.liste), e = l.filter(q => !q.h);
+      const kisa = (q, dil) => (BELGE[q.b] ?? E_EK()[q.b])?.[dil] ?? (q.ad.length > 60 ? q.ad.slice(0, 57) + "..." : q.ad || (dil === "tr" ? "adsız belge" : "unnamed document"));
+      if (!LC || !l.length) yok("evrak", ad, k);
+      else if (e.length) ekle("evrak", ad, k, "uyari", dil => (dil === "tr" ? e.length === l.length ? `Listedeki ${l.length} belgenin hiçbiri henüz hazır işaretlenmedi.` : `${l.length} belgeden ${e.length} tanesi hazır değil: ` : e.length === l.length ? `None of the ${l.length} listed documents is ticked yet.` : `${e.length} of ${l.length} not ready: `) + (e.length === l.length ? "" : e.map(q => `${kisa(q, dil)} (${nushaYaz(q, dil)})`).join(", ") + "."), ["sart.liste"], iki(() => "Belgeyi istenen asıl ve kopya sayısıyla hazırla, sonra listede işaretle.", () => "Prepare the document in the required number of originals and copies, then tick it in the list."));
+      else ekle("evrak", ad, k, "ok", iki(() => `${l.length} belgenin hepsi hazır.`, () => `All ${l.length} documents are ready.`));
+    }
     // 20 Dolaşım belgesi
     {
       const ad = { tr: "Dolaşım belgesi varış ülkesine uygun", en: "Movement certificate fits the destination" }, k = { tr: "Gümrük Birliği ve STA kuralları", en: "Customs Union and FTA rules" };
@@ -275,33 +346,37 @@
 
   // Uydurma örnekler
   const bos = () => ({
-    sart: { pay: "lc", unit: "pcs", latest: "", expiry: "", days: "21", present: "", about: "0", partial: "no", dest: "", goods: "", cert: "" },
-    lc: { date: "", seller: "", buyer: "", desc: "", qty: "", price: "", amount: "", cur: "", inco: "", place: "", pol: "", pod: "" },
+    sart: { pay: "lc", unit: "pcs", latest: "", expiry: "", days: "21", present: "", about: "0", partial: "no", dest: "", goods: "", cert: "", trans: "", lcnoreq: "", liste: "" },
+    lc: { date: "", seller: "", buyer: "", desc: "", qty: "", price: "", amount: "", cur: "", inco: "", place: "", pol: "", pod: "", lcno: "", cons: "", notify: "" },
     pi: { date: "", seller: "", buyer: "", desc: "", hs: "", qty: "", price: "", amount: "", cur: "", inco: "", place: "" },
-    ci: { date: "", inv: "", seller: "", buyer: "", desc: "", hs: "", qty: "", price: "", amount: "", cur: "", inco: "", place: "" },
-    pl: { date: "", inv: "", seller: "", buyer: "", desc: "", qty: "", net: "", gross: "", pack: "", cont: "" },
-    bl: { date: "", desc: "", gross: "", pack: "", cont: "", pol: "", pod: "", freight: "", clean: "" },
-    ins: { date: "", amount: "", cur: "", clause: "" }
+    ci: { date: "", inv: "", seller: "", buyer: "", desc: "", hs: "", qty: "", price: "", amount: "", cur: "", inco: "", place: "", lcno: "" },
+    pl: { date: "", inv: "", seller: "", buyer: "", desc: "", qty: "", net: "", gross: "", pack: "", cont: "", lcno: "" },
+    bl: { date: "", desc: "", gross: "", pack: "", cont: "", pol: "", pod: "", freight: "", clean: "", lcno: "", cons: "", notify: "", ciro: "", trans: "" },
+    ins: { date: "", amount: "", cur: "", clause: "", lcno: "" }
   });
   function temiz() {
     const d = bos(), ortak = { seller: "Örnek Havlu Tekstil A.Ş.", buyer: "Muster Handels GmbH", desc: "100% cotton terry towels" };
     const ticari = { qty: "12000", price: "4.5", amount: "54000", cur: "EUR", inco: "CIF", place: "Hamburg" };
-    Object.assign(d.sart, { latest: "2026-12-20", expiry: "2027-01-15", present: "2027-01-06", dest: "eu", goods: "ind", cert: "atr" });
+    Object.assign(d.sart, { latest: "2026-12-20", expiry: "2027-01-15", present: "2027-01-06", dest: "eu", goods: "ind", cert: "atr", trans: "no", lcnoreq: "yes", liste: JSON.stringify([["ci", "SIGNED COMMERCIAL INVOICE IN 3 ORIGINALS", 3, 0], ["pl", "PACKING LIST IN 1 ORIGINAL AND 2 COPIES", 1, 2], ["bl", "FULL SET (3/3) OF CLEAN ON BOARD OCEAN BILLS OF LADING MADE OUT TO ORDER OF SHIPPER AND BLANK ENDORSED, NOTIFY APPLICANT", 3, 0], ["ins", "INSURANCE CERTIFICATE IN DUPLICATE FOR 110 PCT OF INVOICE VALUE", 1, 1], ["atr", "A.TR MOVEMENT CERTIFICATE, 1 ORIGINAL", 1, 0]].map(([b, ad, o, k]) => ({ b, ad, o, k, h: "1" }))) });
     Object.assign(d.lc, ortak, ticari, { date: "2026-11-16", pol: "Ambarlı", pod: "Hamburg" });
     Object.assign(d.pi, ortak, ticari, { date: "2026-11-05", hs: "6302.60" });
     Object.assign(d.ci, ortak, ticari, { date: "2026-12-15", hs: "6302.60", inv: "EXP-2026-014" });
     Object.assign(d.pl, ortak, { date: "2026-12-15", inv: "EXP-2026-014", qty: "12000", net: "4800", gross: "5280", pack: "240", cont: "ORNU3047188" });
     Object.assign(d.bl, { date: "2026-12-18", desc: "Cotton towels", gross: "5280", pack: "240", cont: "ORNU3047188", pol: "Ambarlı", pod: "Hamburg", freight: "prepaid", clean: "yes" });
     Object.assign(d.ins, { date: "2026-12-17", amount: "59400", cur: "EUR", clause: "C" });
+    for (const b of ["lc", "ci", "pl", "bl", "ins"]) d[b].lcno = "LC-ORNEK-0100";
+    Object.assign(d.lc, { cons: "TO ORDER OF SHIPPER", notify: "APPLICANT" }); Object.assign(d.bl, { cons: "TO ORDER OF SHIPPER", notify: "Muster Handels GmbH", ciro: "yes", trans: "no" });
     return d;
   }
   function hatali() {
     const d = temiz();
     d.ci.price = "4.6"; d.ci.amount = "55200";
     d.pl.qty = "11800";
-    Object.assign(d.bl, { date: "2026-12-22", gross: "5820", cont: "ORNU3041788", freight: "collect" });
+    Object.assign(d.bl, { date: "2026-12-22", gross: "5820", cont: "ORNU3041788", freight: "collect", cons: "Muster Handels GmbH", ciro: "" });
+    { const l = JSON.parse(d.sart.liste); l[4].h = ""; d.sart.liste = JSON.stringify(l); }
     return d;
   }
-  const API = { kontrolEt, sonIbraz, konteynerGecerli, sayi, gun, tarih, BELGE, ORNEK: { hatali, temiz, bos } };
+  const E_EK = () => API.EK?.EK ?? {};
+  const API = { listeOku, nushaYaz, konsinye, kontrolEt, sonIbraz, konteynerGecerli, sayi, gun, tarih, BELGE, ORNEK: { hatali, temiz, bos } };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.Evrak = API;
 })(globalThis);
